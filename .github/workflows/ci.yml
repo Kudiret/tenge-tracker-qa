@@ -183,11 +183,10 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           # Скрипт исполняется через dash внутри composite-действия, поэтому
           # условие вынесено в отдельный шаг, а сюда попадает только код возврата
-          script: |
-            set +e
-            ./gradlew :app:connectedDebugAndroidTest --console=plain -Pandroid.testInstrumentationRunnerArguments.defects=M03 -Pandroid.testInstrumentationRunnerArguments.class=io.tenge.tracker.AddExpenseTest
-            echo $? > gradle-exit-code.txt
-            exit 0
+          # Единая цепочка && / ||: шаг обязан завершиться успешно независимо от
+          # результата прогона, иначе действие эмулятора прервёт задачу раньше,
+          # чем мы успеем проверить, что тесты действительно упали.
+          script: ./gradlew :app:connectedDebugAndroidTest --console=plain -Pandroid.testInstrumentationRunnerArguments.defects=M03 -Pandroid.testInstrumentationRunnerArguments.class=io.tenge.tracker.AddExpenseTest && echo 0 > gradle-exit-code.txt || echo 1 > gradle-exit-code.txt
 
       - name: Тесты обязаны были упасть
         shell: bash
