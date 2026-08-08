@@ -3,7 +3,9 @@ package io.tenge.tracker
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 import io.tenge.tracker.data.AppDatabase
 import io.tenge.tracker.defects.Defects
 import io.tenge.tracker.settings.SettingsStore
@@ -47,6 +49,20 @@ abstract class BaseUiTest {
     @After
     fun clearDefects() {
         Defects.clear()
+    }
+
+    /**
+     * Нажимает «Вернуть» в Snackbar.
+     *
+     * Snackbar показывается после завершения корутины, а Espresso о корутинах
+     * не знает и не повторяет поиск элемента. UiAutomator умеет ждать появления,
+     * поэтому именно он и используется — иначе тест «плавает» между версиями ОС.
+     */
+    protected fun tapUndoInSnackbar(timeoutMillis: Long = 5_000) {
+        val undo = device.wait(Until.findObject(By.text("Вернуть")), timeoutMillis)
+        requireNotNull(undo) { "Snackbar с кнопкой «Вернуть» не появился за $timeoutMillis мс" }
+        undo.click()
+        device.waitForIdle()
     }
 
     protected fun rotateToLandscape() {

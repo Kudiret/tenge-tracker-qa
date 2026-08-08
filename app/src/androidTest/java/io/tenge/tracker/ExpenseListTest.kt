@@ -84,7 +84,7 @@ class ExpenseListTest : BaseUiTest() {
                     0, clickChildViewWithId(R.id.item_delete)
                 )
             )
-            onView(withText(R.string.action_undo)).perform(click())
+            tapUndoInSnackbar()
 
             onView(withId(R.id.expense_list))
                 .check(matches(hasDescendant(withText(containsString("100,00")))))
