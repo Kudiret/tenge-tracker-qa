@@ -70,6 +70,7 @@ class ExpenseListTest : BaseUiTest() {
                 )
             )
 
+            waitForText("100,00")
             onView(withId(R.id.total_value)).check(matches(withText(containsString("100,00"))))
         }
     }
@@ -85,6 +86,7 @@ class ExpenseListTest : BaseUiTest() {
                 )
             )
             tapUndoInSnackbar()
+            waitForText("100,00")
 
             onView(withId(R.id.expense_list))
                 .check(matches(hasDescendant(withText(containsString("100,00")))))

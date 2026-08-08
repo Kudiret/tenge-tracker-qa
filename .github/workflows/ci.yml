@@ -181,13 +181,20 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          # Скрипт исполняется через dash внутри composite-действия, поэтому
+          # условие вынесено в отдельный шаг, а сюда попадает только код возврата
           script: |
-            if ./gradlew :app:connectedDebugAndroidTest --console=plain \
-                 -Pandroid.testInstrumentationRunnerArguments.defects=M03 \
-                 -Pandroid.testInstrumentationRunnerArguments.class=io.tenge.tracker.AddExpenseTest
-            then
-              echo "❌ Дефект M03 НЕ пойман: тесты остались зелёными" >> "$GITHUB_STEP_SUMMARY"
-              exit 1
-            else
-              echo "✅ Дефект M03 пойман: тесты формы упали на сборке с дефектом" >> "$GITHUB_STEP_SUMMARY"
-            fi
+            set +e
+            ./gradlew :app:connectedDebugAndroidTest --console=plain -Pandroid.testInstrumentationRunnerArguments.defects=M03 -Pandroid.testInstrumentationRunnerArguments.class=io.tenge.tracker.AddExpenseTest
+            echo $? > gradle-exit-code.txt
+            exit 0
+
+      - name: Тесты обязаны были упасть
+        shell: bash
+        run: |
+          code=$(cat gradle-exit-code.txt)
+          if [ "$code" = "0" ]; then
+            echo "❌ Дефект M03 НЕ пойман: тесты остались зелёными" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "✅ Дефект M03 пойман: тесты формы упали на сборке с дефектом (код $code)" >> "$GITHUB_STEP_SUMMARY"

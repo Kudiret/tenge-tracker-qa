@@ -65,6 +65,18 @@ abstract class BaseUiTest {
         device.waitForIdle()
     }
 
+    /**
+     * Ждёт появления текста на экране.
+     *
+     * Список и итог перечитываются из базы в корутине; Espresso повторных
+     * попыток не делает и проверяет значение слишком рано на медленных
+     * эмуляторах. UiAutomator умеет ждать — это и убирает «плавающие» падения.
+     */
+    protected fun waitForText(text: String, timeoutMillis: Long = 5_000) {
+        val appeared = device.wait(Until.hasObject(By.textContains(text)), timeoutMillis)
+        check(appeared) { "Не дождались текста «$text» за $timeoutMillis мс" }
+    }
+
     protected fun rotateToLandscape() {
         device.setOrientationLandscape()
         device.waitForIdle()
