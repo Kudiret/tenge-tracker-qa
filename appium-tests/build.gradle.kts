@@ -3,9 +3,10 @@ plugins {
 }
 
 java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(17))
-    }
+    // Уровень байткода, а не жёсткий toolchain: модуль должен собираться
+    // и на JDK 21 из Android Studio локально, и на JDK 17 в CI.
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 val aspectjAgent: Configuration by configurations.creating
