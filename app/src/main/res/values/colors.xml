@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="tenge_primary">#00796B</color>
+    <color name="tenge_ok">#2E7D32</color>
+    <color name="tenge_warn">#EF6C00</color>
+    <color name="tenge_error">#C62828</color>
+    <color name="tenge_muted">#6B7785</color>
+</resources>

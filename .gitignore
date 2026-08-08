@@ -1,0 +1,26 @@
+*.iml
+.gradle/
+/local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild
+.cxx
+local.properties
+
+# Отчёты и артефакты тестов
+allure-results/
+allure-report/
+/app/build/
+/appium-tests/build/
+test-output/
+*.log
+logcat-*.txt
+monkey-*.txt
+screenshots/
+
+# Python-инструменты
+__pycache__/
+*.pyc
+.venv/

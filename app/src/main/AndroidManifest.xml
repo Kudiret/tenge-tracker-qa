@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:name=".TengeApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Tenge">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.AddEditExpenseActivity"
+            android:exported="false"
+            android:label="@string/title_add_expense"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.StatsActivity"
+            android:exported="false"
+            android:label="@string/title_stats"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:label="@string/title_settings"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!--
+          Приёмник переключает заложенные дефекты в debug-сборке.
+          Команда описана в docs/seeded-defects.md; в release-сборке приёмник
+          немедленно выходит, см. DefectsReceiver.
+        -->
+        <receiver
+            android:name=".defects.DefectsReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="io.tenge.SET_DEFECTS" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

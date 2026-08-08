@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tenge Tracker</string>
+
+    <string name="title_add_expense">Новый расход</string>
+    <string name="title_edit_expense">Редактирование расхода</string>
+    <string name="title_stats">Статистика</string>
+    <string name="title_settings">Настройки</string>
+
+    <string name="label_amount">Сумма, ₸</string>
+    <string name="label_category">Категория</string>
+    <string name="label_date">Дата</string>
+    <string name="label_note">Заметка</string>
+    <string name="label_period">Период</string>
+    <string name="label_monthly_limit">Месячный лимит, ₸</string>
+
+    <string name="action_add">Добавить расход</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_undo">Вернуть</string>
+    <string name="action_stats">Статистика</string>
+    <string name="action_settings">Настройки</string>
+    <string name="action_reset_data">Удалить все данные</string>
+
+    <string name="period_today">Сегодня</string>
+    <string name="period_week">Неделя</string>
+    <string name="period_month">Месяц</string>
+    <string name="period_all">Всё время</string>
+
+    <string name="empty_expenses">Расходов за выбранный период нет</string>
+    <string name="total_prefix">Итого:</string>
+    <string name="expense_deleted">Расход удалён</string>
+    <string name="expense_saved">Расход сохранён</string>
+    <string name="data_reset">Все данные удалены</string>
+
+    <string name="error_amount_empty">Введите сумму</string>
+    <string name="error_amount_not_a_number">Сумма должна быть числом</string>
+    <string name="error_amount_too_many_decimals">Не больше двух знаков после запятой</string>
+    <string name="error_amount_not_positive">Сумма должна быть больше нуля</string>
+    <string name="error_amount_too_large">Сумма превышает допустимый максимум</string>
+    <string name="error_date_in_future">Дата не может быть в будущем</string>
+    <string name="error_date_too_old">Дата слишком ранняя</string>
+    <string name="error_category_missing">Выберите категорию</string>
+    <string name="error_note_too_long">Заметка длиннее 200 символов</string>
+
+    <string name="budget_no_limit">Лимит не задан</string>
+    <string name="budget_within">В пределах лимита</string>
+    <string name="budget_exceeded">Лимит превышен</string>
+
+    <string name="stats_empty">Недостаточно данных для статистики</string>
+    <string name="stats_average">Средний расход:</string>
+    <string name="stats_count">Записей:</string>
+</resources>
