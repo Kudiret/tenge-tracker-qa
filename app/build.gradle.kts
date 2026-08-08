@@ -52,7 +52,21 @@ android {
             isIncludeAndroidResources = true
             all {
                 // Модульные тесты выполняются на JUnit 5 — работают на любой машине без эмулятора
-                it.useJUnitPlatform()
+                val includeTags = (project.findProperty("includeTags") as String?)
+                    ?.split(',')?.map { tag -> tag.trim() }?.filter { tag -> tag.isNotEmpty() }
+                    .orEmpty()
+
+                it.useJUnitPlatform {
+                    if (includeTags.isNotEmpty()) includeTags(*includeTags.toTypedArray())
+                }
+
+                // Набор заложенных дефектов задаётся при запуске:
+                //   ./gradlew :app:testDebugUnitTest -Pdefects=M01
+                val defects = (project.findProperty("defects") as String?).orEmpty()
+                it.environment("TENGE_DEFECTS", defects)
+                // Robolectric не видит переменные окружения — дублируем системным свойством
+                it.systemProperty("tenge.defects", defects)
+
                 it.testLogging {
                     events("passed", "skipped", "failed")
                 }
@@ -92,6 +106,10 @@ dependencies {
     testImplementation(libs.mockk)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.robolectric)
+    testImplementation(libs.junit4)
+    // Robolectric работает на JUnit 4 — vintage-движок запускает такие тесты
+    // на той же платформе, что и остальные тесты на JUnit 5
+    testRuntimeOnly(libs.junit.vintage.engine)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.room.testing)
 

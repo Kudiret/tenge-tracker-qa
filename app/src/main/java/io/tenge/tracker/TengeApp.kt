@@ -26,7 +26,7 @@ class TengeApp : Application() {
         settings = SettingsStore(this)
         // Набор дефектов переживает перезапуск приложения — иначе его пришлось бы
         // выставлять заново после каждого убийства процесса в тестах.
-        Defects.codes = Defects.parse(settings.defectCodes)
+        Defects.loadFrom(settings.defectCodes)
 
         val database = AppDatabase.get(this)
         repository = ExpenseRepository(database.expenseDao(), database.categoryDao())

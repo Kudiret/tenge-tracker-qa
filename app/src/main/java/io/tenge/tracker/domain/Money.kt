@@ -42,13 +42,15 @@ object Money {
         val normalized = input.trim().replace(',', '.').replace(" ", "")
         if (normalized.isEmpty()) return ParseResult.Failure(AmountError.EMPTY)
 
+        // Сначала проверяем, что это вообще число: «1.2.3» — не число,
+        // а не «слишком много знаков после запятой».
+        val value = normalized.toDoubleOrNull()
+            ?: return ParseResult.Failure(AmountError.NOT_A_NUMBER)
+
         val decimals = normalized.substringAfter('.', "").length
         if (decimals > MAX_DECIMALS && !Defects.active("M07")) {
             return ParseResult.Failure(AmountError.TOO_MANY_DECIMALS)
         }
-
-        val value = normalized.toDoubleOrNull()
-            ?: return ParseResult.Failure(AmountError.NOT_A_NUMBER)
 
         val tiyin = if (Defects.active("M01")) {
             // потеря копеек: усечение до целых тенге

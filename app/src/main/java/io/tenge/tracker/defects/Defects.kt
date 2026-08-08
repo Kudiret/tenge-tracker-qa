@@ -28,7 +28,20 @@ object Defects {
 
     /** Активные в текущем запуске дефекты. */
     @Volatile
-    var codes: Set<String> = parse(System.getenv("TENGE_DEFECTS"))
+    var codes: Set<String> = fromRuntime()
+
+    /**
+     * Источник набора дефектов для тестового прогона.
+     *
+     * Системное свойство проверяется первым: Robolectric запускает тесты в
+     * собственной песочнице, где переменные окружения процесса недоступны,
+     * а системные свойства видны.
+     */
+    private fun fromRuntime(): Set<String> =
+        parse(System.getProperty(SYSTEM_PROPERTY) ?: System.getenv(ENV_VARIABLE))
+
+    const val SYSTEM_PROPERTY = "tenge.defects"
+    const val ENV_VARIABLE = "TENGE_DEFECTS"
 
     fun active(code: String): Boolean = code in codes
 
@@ -38,6 +51,29 @@ object Defects {
 
     fun clear() {
         codes = emptySet()
+    }
+
+    /**
+     * Возвращает набор дефектов к заданному окружением состоянию.
+     *
+     * Именно это, а не [clear], должно вызываться в tearDown автотестов: иначе
+     * первый же тест сбросит дефект, включённый через `TENGE_DEFECTS`, и
+     * остальные тесты прогона отработают на чистой сборке.
+     */
+    fun reset() {
+        codes = fromRuntime()
+    }
+
+    /**
+     * Применяет сохранённый в настройках набор дефектов.
+     *
+     * Значение, заданное на время прогона (системное свойство или переменная
+     * окружения), имеет приоритет: иначе создание Application в Robolectric
+     * затирало бы дефект, включённый тестовым прогоном.
+     */
+    fun loadFrom(stored: String?) {
+        val runtime = fromRuntime()
+        codes = if (runtime.isNotEmpty()) runtime else parse(stored)
     }
 
     fun parse(raw: String?): Set<String> {
