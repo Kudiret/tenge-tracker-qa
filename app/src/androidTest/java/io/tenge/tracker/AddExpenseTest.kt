@@ -12,7 +12,12 @@ import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.tenge.tracker.ui.AddEditExpenseActivity
 import androidx.test.core.app.ActivityScenario
+import io.tenge.tracker.data.AppDatabase
+import io.tenge.tracker.data.ExpenseRepository
+import io.tenge.tracker.domain.Period
+import kotlinx.coroutines.runBlocking
 import org.hamcrest.Matchers.containsString
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.time.LocalDate
@@ -53,13 +58,22 @@ class AddExpenseTest : BaseUiTest() {
 
     @Test
     fun TC_M016_расход_за_сегодня_сохраняется() {
-        launchForm().use { scenario ->
-            onView(withId(R.id.input_amount)).perform(replaceText("1234,56"), closeSoftKeyboard())
-            onView(withId(R.id.input_note)).perform(replaceText("Кофе"), closeSoftKeyboard())
-            onView(withId(R.id.btn_save)).perform(click())
+        // Форму намеренно не закрываем через use: после сохранения Activity
+        // завершается сама, и обращение к ней уже невозможно. Результат
+        // проверяем по сохранённым данным — это и есть ожидаемый эффект действия.
+        launchForm()
 
-            scenario.onActivity { activity -> assert(activity.isFinishing) }
-        }
+        onView(withId(R.id.input_amount)).perform(replaceText("1234,56"), closeSoftKeyboard())
+        onView(withId(R.id.input_note)).perform(replaceText("Кофе"), closeSoftKeyboard())
+        onView(withId(R.id.btn_save)).perform(click())
+
+        val database = AppDatabase.get(context)
+        val repository = ExpenseRepository(database.expenseDao(), database.categoryDao())
+        val saved = runBlocking { repository.listFor(Period.ALL, LocalDate.now()) }
+
+        assertEquals("Расход должен быть сохранён", 1, saved.size)
+        assertEquals("Копейки не должны теряться", 123456L, saved[0].amountTiyin)
+        assertEquals("Кофе", saved[0].note)
     }
 
     /**
